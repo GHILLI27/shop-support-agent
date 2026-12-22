@@ -1,0 +1,8 @@
+{
+  "ORD-1001": {"item": "Bluetooth Speaker", "category": "electronics", "price": 1499, "shipping_fee": 0, "status": "delivered", "delivered_days_ago": 3, "payment": "prepaid", "final_sale": false},
+  "ORD-1002": {"item": "Cotton T-Shirt", "category": "clothing", "price": 499, "shipping_fee": 60, "status": "delivered", "delivered_days_ago": 10, "payment": "cod", "final_sale": false},
+  "ORD-1003": {"item": "Wired Earphones", "category": "earphones", "price": 299, "shipping_fee": 60, "status": "delivered", "delivered_days_ago": 2, "payment": "prepaid", "final_sale": false},
+  "ORD-1004": {"item": "Phone Case", "category": "accessories", "price": 199, "shipping_fee": 60, "status": "shipped", "delivered_days_ago": null, "payment": "prepaid", "final_sale": false},
+  "ORD-1005": {"item": "Running Shoes", "category": "footwear", "price": 1999, "shipping_fee": 0, "status": "processing", "delivered_days_ago": null, "payment": "prepaid", "final_sale": false},
+  "ORD-1006": {"item": "Sale Jacket", "category": "clothing", "price": 899, "shipping_fee": 60, "status": "delivered", "delivered_days_ago": 4, "payment": "cod", "final_sale": true}
+}

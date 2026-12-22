@@ -1,0 +1,4 @@
+openai>=1.50
+fi-instrumentation-otel
+traceai-openai
+ai-evaluation

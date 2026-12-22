@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop Support Agent</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f5f7;color:#1b1f23}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:8px 0}
+.sub{color:#5b6670;font-size:13px;margin-bottom:12px}
+#log{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:12px;height:56vh;overflow:auto}
+.m{margin:8px 0;max-width:85%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;line-height:1.4}
+.u{background:#dbeafe;margin-left:auto}.a{background:#eef0f3}
+.meta{font-size:11px;color:#5b6670;margin-top:4px}
+details{font-size:12px;margin-top:4px;color:#3b444c}
+form{display:flex;gap:8px;margin-top:10px}
+input{flex:1;padding:10px;border:1px solid #c5cbd2;border-radius:8px;font-size:15px}
+button{padding:10px 16px;border:0;border-radius:8px;background:#2f5bea;color:#fff;font-size:15px;cursor:pointer}
+.ex{margin-top:8px;font-size:12px}.ex a{margin-right:10px;cursor:pointer;color:#2f5bea}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top a{font-size:13px;color:#2f5bea}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Shop Support Agent</h1><a href="/owner" target="_blank">Owner inbox</a></div>
+<div class="sub">Ask in English or Tamil. Try order IDs ORD-1001 to ORD-1006. Anything the agent is not sure about goes to the shop owner.</div>
+<div id="log"></div>
+<form id="f"><input id="t" autocomplete="off" placeholder="Type your question..."><button>Send</button></form>
+<div class="ex">Examples:
+<a>How many days do I have to return a product?</a>
+<a>I want a refund for ORD-1001</a>
+<a>Cancel ORD-1005</a>
+<a>பொருளை எத்தனை நாட்களில் திருப்பி கொடுக்கலாம்?</a>
+<a>Do you accept Bitcoin?</a></div>
+</div>
+<script>
+const log=document.getElementById('log'),t=document.getElementById('t');
+const sid='s'+Math.random().toString(36).slice(2,8);
+function add(cls,text,extra){const d=document.createElement('div');d.className='m '+cls;d.textContent=text;
+ if(extra){const m=document.createElement('div');m.className='meta';m.textContent=extra.meta;d.appendChild(m);
+  const de=document.createElement('details');const s=document.createElement('summary');s.textContent='How the agent decided';de.appendChild(s);
+  const p=document.createElement('div');p.style.whiteSpace='pre-wrap';p.textContent=extra.detail;de.appendChild(p);d.appendChild(de);}
+ log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+async function send(msg){add('u',msg);const w=add('a','...');
+ try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg,session:sid})});
+ const j=await r.json();w.remove();
+ if(j.error){add('a','Error: '+j.error);return}
+ const g=j.guard&&j.guard.passed?'guard passed':'no guard needed';
+ add('a',j.answer,{meta:'action: '+j.action+' | intent: '+j.intent+' | '+g,detail:j.steps.join('\n')+'\n\nFacts used:\n'+j.facts.map(x=>'- '+x).join('\n')});
+ }catch(e){w.remove();add('a','Could not reach the server.')}}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const v=t.value.trim();if(v){t.value='';send(v)}};
+document.querySelectorAll('.ex a').forEach(a=>a.onclick=()=>send(a.textContent));
+</script></body></html>

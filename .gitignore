@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+data/tickets.jsonl
+data/approvals.jsonl
+*.pyc

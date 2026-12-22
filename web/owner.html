@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Inbox</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f4f5f7;color:#1b1f23}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:10px;padding:12px;margin:10px 0}
+button{padding:8px 14px;border:0;border-radius:8px;color:#fff;cursor:pointer;margin-right:6px}
+.ok{background:#1a8f4c}.no{background:#c0392b}.gr{background:#2f5bea}
+input{width:100%;padding:8px;border:1px solid #c5cbd2;border-radius:8px;margin:6px 0;box-sizing:border-box}
+small{color:#5b6670}
+</style></head><body><div class="wrap">
+<h1>Owner Inbox</h1><small>Approve refunds, and answer questions the agent was not sure about. Your answer is remembered by the agent.</small>
+<div id="box"></div></div>
+<script>
+async function load(){const r=await fetch('/api/owner');const j=await r.json();const b=document.getElementById('box');b.innerHTML='';
+ if(!j.approvals.length&&!j.tickets.length){b.textContent='Nothing waiting.';return}
+ j.approvals.forEach(a=>{const d=document.createElement('div');d.className='card';
+  d.innerHTML='<b>'+a.id+' approval</b> ('+a.kind+')<br>Order '+a.order_id+': '+a.detail+'<br><small></small><br>';
+  d.querySelector('small').textContent='Customer said: '+a.message;
+  [['Approve','approved','ok'],['Reject','rejected','no']].forEach(([l,v,c])=>{const bt=document.createElement('button');bt.className=c;bt.textContent=l;bt.onclick=()=>act(a.id,v);d.appendChild(bt)});b.appendChild(d)});
+ j.tickets.forEach(t=>{const d=document.createElement('div');d.className='card';
+  d.innerHTML='<b>'+t.id+' question</b> <small></small><br><span></span><input placeholder="Your answer (leave empty to just close)"><button class="gr">Save answer and close</button>';
+  d.querySelector('small').textContent='('+t.reason+')';d.querySelector('span').textContent=t.message;
+  d.querySelector('button').onclick=()=>act(t.id,'close',d.querySelector('input').value);b.appendChild(d)});}
+async function act(id,action,answer){await fetch('/api/owner',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,action,answer})});load()}
+load();setInterval(load,5000);
+</script></body></html>
